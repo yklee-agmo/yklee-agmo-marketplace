@@ -51,6 +51,22 @@
       ],
       "homepage": "https://github.com/thedotmack/claude-mem",
       "license": "Apache-2.0"
+    },
+    {
+      "name": "ponytail",
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      },
+      "description": "게으른 시니어 개발자 모드: YAGNI, 표준 라이브러리 우선, 요청 안 한 추상화 금지로 가장 짧고 단순한 해법을 강제. 원본: DietrichGebert/ponytail",
+      "category": "productivity",
+      "tags": [
+        "simplicity",
+        "yagni",
+        "coding-style"
+      ],
+      "homepage": "https://github.com/DietrichGebert/ponytail",
+      "license": "MIT"
     }
   ]
 }
