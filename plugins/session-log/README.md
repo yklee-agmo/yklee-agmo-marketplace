@@ -12,15 +12,21 @@ Obsidian 볼트를 로그 위치로 주면 속성(Properties)·Dataview 로 바�
 
 필요한 것: `python3`, `claude` CLI(요약 한 줄을 Haiku 로 만든다 — 없으면 첫 질문으로 대신한다).
 
-기본 로그 위치를 정하려면 `~/.claude/settings.json` 에:
+로그 위치는 **프로젝트(git 최상위 폴더)마다** 따로 기억한다. 처음 세션에서 고른 위치가 그 프로젝트의 기본이 되고,
+다른 프로젝트에는 보이지 않는다. 아직 위치가 없는 프로젝트의 기본값은 `~/session_logs`
+(`~/.claude/settings.json` 의 `env.SESSION_LOG_DIR` 로 바꿀 수 있다).
 
-```json
-{ "env": { "SESSION_LOG_DIR": "~/Documents/MyVault/1.Projects/일일기록" } }
+```
+~/.claude/session_kinds/projects.json
+{
+  "/home/me/work/my-app":   "~/Documents/MyVault/1.Projects/my-app/일일기록",
+  "/home/me/work/blog":     "~/Documents/MyVault/2.Areas/blog/세션기록"
+}
 ```
 
 ## 동작
 
-1. **첫 질문 때 한 번 묻는다** — 테스크 종류 이름과 로그 위치(첫 후보 = `SESSION_LOG_DIR`, 그 뒤로 전에 쓴 위치).
+1. **첫 질문 때 한 번 묻는다** — 테스크 종류 이름과 로그 위치(후보 = 이 프로젝트에 저장된 위치, 없으면 기본값). 다른 위치를 고르면 그 프로젝트의 기본이 바뀐다.
 2. **응답이 끝날 때마다 기록한다** — 백그라운드로 돌아 응답을 막지 않는다. 같은 파일을 덮어쓴다.
 3. **날짜별로 나눈다** — 며칠에 걸친 세션은 그날 한 질문만 그날 폴더에 들어가고, 속성 `다른날` 로 서로 이어진다.
 
@@ -102,7 +108,7 @@ session-log/
 └── skills/session-log/SKILL.md    "로그 위치 바꿔" 같은 요청을 처리하는 스킬
 ```
 
-세션별 상태는 `~/.claude/session_kinds/` 에 둔다: `<id>`(종류) · `<id>.dir`(위치) · `<id>.asked`(물었음) · `<id>.<날짜>.goal`(요약 캐시).
+세션별 상태는 `~/.claude/session_kinds/` 에 둔다: `projects.json`(프로젝트 → 로그 위치) · `<id>`(종류) · `<id>.dir`(위치) · `<id>.asked`(물었음) · `<id>.<날짜>.goal`(요약 캐시).
 
 ## 알아 둘 점
 

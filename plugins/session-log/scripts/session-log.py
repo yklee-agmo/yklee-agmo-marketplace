@@ -4,7 +4,7 @@
 import json, os, re, subprocess, sys
 from datetime import datetime
 
-LOG_DIR = os.path.expanduser(os.environ.get("SESSION_LOG_DIR", "~/session_logs"))
+LOG_DIR = os.path.expanduser(os.environ.get("SESSION_LOG_DIR", "~/session_logs"))  # 프로젝트 위치가 없을 때
 KIND_DIR = os.path.expanduser("~/.claude/session_kinds")  # session-kind-ask.py 가 물어 받은 이름을 둔다
 # 첫 질문에 먼저 걸리는 낱말로 종류를 정한다(위에서부터).
 KINDS = [
@@ -16,6 +16,23 @@ KINDS = [
     ("빌드", ["빌드", "build", "배포", "deploy"]),
     ("기능", ["만들어", "추가", "구현", "기능"]),
 ]
+PROJ_MAP = os.path.join(KIND_DIR, "projects.json")  # 프로젝트(git 최상위) → 로그 위치
+
+
+def project_of(cwd):
+    """cwd 의 git 최상위 폴더, git 이 아니면 cwd 그대로."""
+    try:
+        r = subprocess.run(["git", "-C", cwd, "rev-parse", "--show-toplevel"], capture_output=True, text=True, timeout=5)
+        return r.stdout.strip() if r.returncode == 0 and r.stdout.strip() else cwd
+    except (OSError, subprocess.TimeoutExpired):
+        return cwd
+
+
+def proj_map():
+    try:
+        return json.load(open(PROJ_MAP, encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
 PATH_RE = re.compile(r"(?:~|/home|/Users|/mnt|/tmp|/data)/[^\s`'\"()<>|,]+")
 
 
@@ -110,8 +127,13 @@ def main():
             return datetime.now().astimezone()
 
     df = os.path.join(KIND_DIR, sid + ".dir")  # 사용자가 고른 로그 위치, 없으면 LOG_DIR
-    base = os.path.expanduser(open(df, encoding="utf-8").read().strip()) if os.path.isfile(df) else ""
-    root = base or LOG_DIR
+    base = open(df, encoding="utf-8").read().strip() if os.path.isfile(df) else ""
+    proj = project_of(cwd or hook.get("cwd", "") or os.getcwd())
+    pm = proj_map()
+    if base and pm.get(proj) != base:  # 이 세션에서 고른 위치가 이 프로젝트의 기본이 된다
+        pm[proj] = base
+        json.dump(pm, open(PROJ_MAP, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    root = os.path.expanduser(base or pm.get(proj) or LOG_DIR)
     kind = kind_of(turns[0]["q"])  # 이름을 아직 못 받았을 때의 대체값
     kf = os.path.join(KIND_DIR, sid)
     if os.path.isfile(kf):

@@ -9,6 +9,7 @@ description: 세션 기록 훅(session-log 플러그인)의 설정을 보거나 
 
 ## 저장되는 곳
 
+- 프로젝트별 로그 위치: `~/.claude/session_kinds/projects.json`
 - 세션별 설정: `~/.claude/session_kinds/<세션id>` (테스크 종류 이름), `<세션id>.dir` (로그 위치)
 - 기록 파일: `<로그위치>/YYYYMMDD/<테스크종류>_<세션id>.md` — 질문한 날짜마다 하나
 
@@ -17,7 +18,8 @@ description: 세션 기록 훅(session-log 플러그인)의 설정을 보거나 
 - **이 세션의 종류·위치 바꾸기**: 위 두 파일을 `printf '%s' '<값>' > …` 로 덮어쓴다.
   다음 응답 끝에 새 이름·위치로 다시 쓰인다. 같은 날짜 폴더의 옛 이름 파일은 자동으로 지워지지만,
   **위치를 바꾸면 옛 위치의 파일은 남는다** — 사용자에게 지울지 묻는다.
-- **기본 로그 위치 바꾸기**: `~/.claude/settings.json` 의 `env.SESSION_LOG_DIR` 에 경로를 넣는다
-  (예: `"~/Documents/MyVault/일일기록"`). 묻는 질문의 첫 후보가 이 값이 된다. 없으면 `~/session_logs`.
+- **프로젝트의 기본 로그 위치 바꾸기**: `~/.claude/session_kinds/projects.json` 에서 그 프로젝트(git 최상위 폴더) 값을 고친다.
+  이 세션의 위치를 바꿔도 다음 응답 끝에 그 프로젝트 값이 같이 바뀐다. 위치는 프로젝트마다 따로다 — 다른 프로젝트 값은 건드리지 않는다.
+- **위치가 없는 프로젝트의 기본값**: `~/.claude/settings.json` 의 `env.SESSION_LOG_DIR` (없으면 `~/session_logs`).
 - **세션 id 모를 때**: `ls -t ~/.claude/session_kinds/ | head` 로 최근 것을 보고 사용자에게 확인한다.
 - **기록 파일 찾기**: `find <로그위치> -name "*_<세션id>.md"`.
