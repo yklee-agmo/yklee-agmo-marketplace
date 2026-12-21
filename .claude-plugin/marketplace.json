@@ -25,6 +25,19 @@
         "logging",
         "obsidian"
       ]
+    },
+    {
+      "name": "ponytail",
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      },
+      "description": "게으른 시니어 개발자 모드: 요청 범위 안에서 가장 짧고 완전한 해법을 쓰게 하는 스킬·훅 (외부 저장소 참조, MIT)",
+      "category": "productivity",
+      "tags": [
+        "external",
+        "coding-style"
+      ]
     }
   ]
 }

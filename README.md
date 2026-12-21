@@ -8,6 +8,7 @@
 |---|---|
 | `starter` | 설치 확인용 예시 (hello 스킬) |
 | [`session-log`](plugins/session-log/README.md) | 세션마다 질문·답변·결과물 위치·세션 id 를 날짜 폴더 마크다운(Obsidian 속성)으로 자동 기록 |
+| [`ponytail`](https://github.com/DietrichGebert/ponytail) | 외부 플러그인 참조 (DietrichGebert/ponytail, MIT). 가장 짧고 완전한 해법을 쓰게 하는 모드 |
 
 ## 설치 (사용하는 쪽)
 
