@@ -14,6 +14,59 @@
       "tags": [
         "example"
       ]
+    },
+    {
+      "name": "archify",
+      "source": {
+        "source": "github",
+        "repo": "tt-a1i/archify"
+      },
+      "description": "아이디어·계획·코드베이스를 인터랙티브 다이어그램(아키텍처, 시퀀스, ERD 등)이나 한 페이지 설명으로 만들어 주는 스킬 (archify + archify-pr). 원본: tt-a1i/archify",
+      "category": "productivity",
+      "tags": [
+        "diagram",
+        "architecture",
+        "visualization"
+      ],
+      "homepage": "https://github.com/tt-a1i/archify",
+      "license": "Apache-2.0",
+      "strict": false,
+      "skills": [
+        "./archify",
+        "./archify-pr"
+      ]
+    },
+    {
+      "name": "cmem",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/thedotmack/claude-mem.git",
+        "path": "plugin"
+      },
+      "description": "세션 간 기억 유지: 작업 내용을 압축해 저장하고 다음 세션에 관련 맥락을 주입하는 플러그인. 원본: thedotmack/claude-mem",
+      "category": "productivity",
+      "tags": [
+        "memory",
+        "context"
+      ],
+      "homepage": "https://github.com/thedotmack/claude-mem",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "ponytail",
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      },
+      "description": "게으른 시니어 개발자 모드: YAGNI, 표준 라이브러리 우선, 요청 안 한 추상화 금지로 가장 짧고 단순한 해법을 강제. 원본: DietrichGebert/ponytail",
+      "category": "productivity",
+      "tags": [
+        "simplicity",
+        "yagni",
+        "coding-style"
+      ],
+      "homepage": "https://github.com/DietrichGebert/ponytail",
+      "license": "MIT"
     }
   ]
 }

@@ -9,7 +9,22 @@ Claude Code 세션 안에서:
 ```
 /plugin marketplace add yklee-agmo/yklee-agmo-marketplace
 /plugin install starter@yklee-agmo-marketplace
+/plugin install archify@yklee-agmo-marketplace
+/plugin install cmem@yklee-agmo-marketplace
+/plugin install ponytail@yklee-agmo-marketplace
 ```
+
+## 수록 플러그인
+
+| 이름 | 내용 | 출처 |
+|---|---|---|
+| `starter` | 동작 확인용 예시 (hello 스킬) | 이 저장소 |
+| `archify` | 아이디어·계획·코드를 인터랙티브 다이어그램이나 한 페이지 설명으로 (`archify`, `archify-pr` 스킬) | [tt-a1i/archify](https://github.com/tt-a1i/archify) |
+| `cmem` | claude-mem. 세션 간 기억 유지 (훅 + 스킬) | [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) |
+| `ponytail` | 게으른 시니어 개발자 모드. 가장 단순한 해법을 강제 (훅 + 스킬 + 커맨드) | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) |
+
+- 외부 플러그인은 코드를 복사하지 않고 원본 저장소를 가리킵니다. `/plugin marketplace update` 때 원본의 최신 버전을 받습니다.
+- `claude-mem` 은 Claude Code가 `claude-` 로 시작하는 이름을 제3자 마켓플레이스에서 금지하므로 여기서는 `cmem` 이라는 이름으로 등록했습니다.
 
 - 새로 추가된 플러그인/업데이트 받기: `/plugin marketplace update yklee-agmo-marketplace`
 - 자동 업데이트를 켜려면 `/plugin` → Marketplaces → `yklee-agmo-marketplace` → auto-update 켜기
