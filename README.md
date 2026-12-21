@@ -2,6 +2,13 @@
 
 개인 Claude Code 플러그인·스킬 마켓플레이스입니다.
 
+## 플러그인
+
+| 이름 | 하는 일 |
+|---|---|
+| `starter` | 설치 확인용 예시 (hello 스킬) |
+| [`session-log`](plugins/session-log/README.md) | 세션마다 질문·답변·결과물 위치·세션 id 를 날짜 폴더 마크다운(Obsidian 속성)으로 자동 기록 |
+
 ## 설치 (사용하는 쪽)
 
 Claude Code 세션 안에서:

@@ -14,6 +14,17 @@
       "tags": [
         "example"
       ]
+    },
+    {
+      "name": "session-log",
+      "source": "./plugins/session-log",
+      "description": "세션마다 질문·답변·결과물 위치·세션 id 를 날짜 폴더 마크다운(Obsidian 속성)으로 자동 기록하는 훅",
+      "category": "productivity",
+      "tags": [
+        "hooks",
+        "logging",
+        "obsidian"
+      ]
     }
   ]
 }
